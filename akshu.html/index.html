@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>[Your Name] — Portfolio</title>
+<meta name="description" content="Personal portfolio — clean, minimal, animated" />
+<style>
+  :root{
+    --bg:#0b1020; --panel:#0f1724; --glass:rgba(255,255,255,0.03);
+    --muted:#98a6bf; --text:#eaf2ff; --accent:#ffb86b; --accent-2:#7ee8fa;
+    --radius:14px; --shadow: 0 12px 30px rgba(2,6,23,.6);
+  }
+  :root.light{
+    --bg:#f7fbff; --panel:#ffffff; --glass:rgba(12,20,30,0.03);
+    --muted:#53627a; --text:#071227; --accent:#ff8a3d; --accent-2:#00c6ff;
+    --shadow: 0 10px 30px rgba(2,6,23,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial;}
+  body{background:radial-gradient(1200px 600px at 10% 10%, rgba(126,232,250,0.06), transparent),
+                radial-gradient(1000px 500px at 90% 90%, rgba(255,184,107,0.04), transparent),
+                var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; transition:background .4s, color .3s}
+  a{color:inherit}
+  .wrap{display:grid;grid-template-columns:320px 1fr;min-height:100vh;gap:28px;padding:28px}
+  @media(max-width:880px){.wrap{grid-template-columns:1fr;padding:18px} .sidebar{position:static;order:2}}
+  /* Sidebar */
+  .sidebar{position:sticky;top:28px;height:calc(100vh - 56px);align-self:start;background:linear-gradient(180deg,var(--panel),rgba(255,255,255,0.01));border-radius:var(--radius);padding:22px;border:1px solid var(--glass);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px}
+  .avatar{width:100%;height:220px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+  .avatar img{width:90%;height:auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .name{font-weight:800;font-size:1.2rem;margin-top:6px}
+  .role{color:var(--muted);font-size:13px}
+  .meta{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+  .meta a{font-size:14px;color:var(--muted);text-decoration:none}
+  .theme-btn{margin-left:auto;background:transparent;border:0;color:var(--muted);cursor:pointer;padding:6px}
+
+  /* Main content */
+  main{padding-top:8px}
+  .hero{display:flex;align-items:flex-start;gap:20px;justify-content:space-between}
+  .intro{max-width:720px}
+  .eyebrow{color:var(--muted);text-transform:uppercase;letter-spacing:.18em;font-size:12px}
+  h1{font-size:clamp(30px,4.4vw,48px);margin:8px 0 8px;line-height:1.02}
+  p.lead{color:var(--muted);max-width:62ch;margin-bottom:12px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#051022;padding:10px 14px;border-radius:10px;border:0;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer}
+  .ghost{background:transparent;border:1px solid var(--glass);padding:10px 12px;border-radius:10px;color:var(--muted);cursor:pointer;text-decoration:none}
+
+  /* Circular skills */
+  .skills-row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .circle{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid var(--glass)}
+  .circle svg{transform:rotate(-90deg)}
+  .circle .label{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+
+  /* Sections */
+  section{margin-top:42px}
+  .section-title{display:flex;align-items:center;gap:12px}
+  .section-title h2{margin:0;font-size:20px}
+  .section-title .sub{color:var(--muted);font-size:13px}
+
+  /* Projects */
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  @media(max-width:1000px){.projects{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.projects{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid var(--glass);transition:transform .22s, box-shadow .22s;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.45)}
+  .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+  .card h3{margin:10px 0 6px;font-size:16px}
+  .card p{color:var(--muted);font-size:14px}
+
+  /* Timeline */
+  .timeline{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+  .trow{display:flex;gap:12px;align-items:flex-start}
+  .tdot{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent),var(--accent-2));margin-top:6px}
+  .tcontent{background:var(--panel);border-radius:10px;padding:12px;border:1px solid var(--glass);flex:1}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+  @media(max-width:880px){.contact-grid{grid-template-columns:1fr}}
+  form{display:grid;gap:10px}
+  input,textarea{padding:10px;border-radius:8px;border:1px solid var(--glass);background:transparent;color:var(--text);outline:none}
+  .social-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+  /* utilities */
+  .muted{color:var(--muted)}
+  .small{font-size:13px;color:var(--muted)}
+  .fade{opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+  .show{opacity:1;transform:none}
+
+  footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center;padding:24px 0}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" aria-label="Sidebar">
+    <div class="avatar">
+      <!-- replace SRC -->
+      <img src="[PROFILE_IMAGE_URL]" alt="Profile">
+    </div>
+
+    <div>
+      <div class="name">AKSHAYAA</div>
+      <div class="role muted">Full-Stack Developer • AI Enthusiast • Musician</div>
+      <div class="small" style="margin-top:8px">Dharmapuri, India</div>
+    </div>
+
+    <div class="skills-mini" style="margin-top:12px">
+      <div class="small">Top skills</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <div style="font-size:12px" class="muted">HTML</div>
+        <div style="font-size:12px;color:var(--muted)">• JS</div>
+        <div style="font-size:12px;color:var(--muted)">• Python</div>
+      </div>
+    </div>
+
+    <div class="meta">
+      <a href="mailto:akshayaa@gmail.com">akshayaa@gmail.com</a>
+      <a href="[GITHUB_LINK]" target="_blank">github.com/akshayaa</a>
+      <a href="[LINKEDIN_LINK]" target="_blank">linkedin.com/in/akshayaa</a>
+
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">Toggle Theme</button>
+        <a class="btn" href="[RESUME_LINK]" target="_blank">Resume</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="intro fade" id="introBlock">
+        <div class="eyebrow">Hi, I build things</div>
+        <h1>AKSHAYAA</h1>
+        <p class="lead">I design and develop web applications and experiment with AI to solve real problems. I enjoy music and stage performance — blending creativity and code.</p>
+
+        <div class="actions">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="ghost" href="#contact">Work with me</a>
+        </div>
+
+        <div class="skills-row" style="margin-top:18px">
+          <!-- circular progress items -->
+          <div class="circle" title="HTML/CSS">
+            <svg width="64" height="64" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="36" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="none"/>
+              <circle class="prog" cx="50" cy="50" r="36" stroke="url(#g1)" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="226" stroke-dashoffset="45"/>
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1"><stop stop-color="var(--accent)" offset="0"/><stop stop-color="var(--accent-2)" offset="1"/></linearGradient>
+              </defs>
+            </svg>
+            <div class="label small muted">HTML</div>
+          </div>
+
+          <div class="circle" title="JavaScript">
+            <svg width="64" height="64" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="36" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="none"/>
+              <circle class="prog2" cx="50" cy="50" r="36" stroke="url(#g2)" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="226" stroke-dashoffset="68"/>
+              <defs>
+                <linearGradient id="g2" x1="0" x2="1"><stop stop-color="#f7df1e" offset="0"/><stop stop-color="#ffd86b" offset="1"/></linearGradient>
+              </defs>
+            </svg>
+            <div class="label small muted">JS</div>
+          </div>
+
+          <div class="circle" title="Python">
+            <svg width="64" height="64" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="36" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="none"/>
+              <circle class="prog3" cx="50" cy="50" r="36" stroke="url(#g3)" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="226" stroke-dashoffset="90"/>
+              <defs>
+                <linearGradient id="g3" x1="0" x2="1"><stop stop-color="#306998" offset="0"/><stop stop-color="#ffd86b" offset="1"/></linearGradient>
+              </defs>
+            </svg>
+            <div class="label small muted">Python</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-title"><h2>Projects</h2><div class="sub muted">Selected work</div></div>
+      <div class="projects" id="projectsGrid">
+        <div class="card fade">
+          <img src="https://images.unsplash.com/photo-1508780709619-79562169bc64?q=80&w=1200&auto=format&fit=crop" alt="">
+          <h3>Tertis game</h3>
+          <p class="muted">Python model + dashboard that forecasts local AQI and visualizes trends.</p>
+        </div>
+
+        <div class="card fade">
+          <img src=https://img.freepik.com/premium-photo/excited-guy-headphones-making-winner-gesture-while-playing-video-game-computer-home_662214-329291.jpg alt="">
+          <h3>Gesture Game (Flutter)</h3>
+          <p class="muted">2D mobile game using sensor inputs and custom gesture controls.</p>
+        </div>
+
+        <div class="card fade">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" alt="">
+          <h3>Product Authenticity checker</h3>
+          <p class="muted">Product Authenticity checker</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline">
+      <div class="section-title"><h2>Experience</h2><div class="sub muted">Where I learned and shipped</div></div>
+      <div class="timeline">
+        <div class="trow fade">
+          <div class="tdot"></div>
+          <div class="tcontent">
+            <strong>B.Tech — Information Technology</strong>
+            <div class="small muted">Govt. College of Engineering, Erode • 2022–Present</div>
+            <div class="muted small">Core: DS, DBMS, OS, Intro ML.</div>
+          </div>
+        </div>
+
+        <div class="trow fade">
+          <div class="tdot"></div>
+          <div class="tcontent">
+            <strong>Frontend Intern</strong>
+            <div class="small muted">Jun 2024 – Aug 2024</div>
+            <div class="muted small">Built responsive UIs, optimized LCP and FID.</div>
+          </div>
+        </div>
+
+        <div class="trow fade">
+          <div class="tdot"></div>
+          <div class="tcontent">
+            <strong>Freelance — Web Projects</strong>
+            <div class="small muted">2023 – Present</div>
+            <div class="muted small">Landing pages, dashboards, and client work.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title"><h2>Contact</h2><div class="sub muted">Get in touch</div></div>
+      <div class="contact-grid">
+        <div class="card fade">
+          <form id="contactForm">
+            <input name="name" placeholder="Your name" required>
+            <input type="email" name="email" placeholder="Your email" required>
+            <input name="subject" placeholder="Subject">
+            <textarea name="message" rows="5" placeholder="Message" required></textarea>
+            <div style="display:flex;gap:8px">
+              <button class="btn" type="submit">Send</button>
+              <a class="ghost" href="mailto:akshayaa@gmail.com">Or email directly</a>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card fade">
+          <h3>Reach me</h3>
+          <div class="small muted" style="margin-top:8px">akshayaa@gmail.com</div>
+          <div style="margin-top:12px" class="social-row">
+            <a href="[GITHUB_LINK]" target="_blank" class="small muted">GitHub</a>
+            <a href="[LINKEDIN_LINK]" target="_blank" class="small muted">LinkedIn</a>
+            <a href="[X_LINK]" target="_blank" class="small muted">X</a>
+          </div>
+
+          <div style="margin-top:18px">
+            <div class="small muted">Live time</div>
+            <div id="liveTime" class="name" style="margin-top:6px;font-weight:700"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> [Your Name] • Built with ❤️ • <span class="muted">Minimal, fast & responsive</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+/* Simple helpers and interactions */
+
+/* Theme toggle */
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  if(document.documentElement.classList.contains('light')){
+    document.documentElement.classList.remove('light');
+    localStorage.setItem('theme','dark');
+  } else {
+    document.documentElement.classList.add('light');
+    localStorage.setItem('theme','light');
+  }
+});
+if(localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+
+/* Circular progress animation */
+function setCircleProgress(selector, percent){
+  const el = document.querySelector(selector);
+  if(!el) return;
+  const circle = el.querySelector('circle.prog');
+  const radius = circle.r.baseVal.value;
+  const circumference = 2*Math.PI*radius;
+  circle.style.strokeDasharray = circumference;
+  const offset = circumference - (percent/100)*circumference;
+  circle.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.2,.9,.3,1)';
+  requestAnimationFrame(()=> circle.style.strokeDashoffset = offset);
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  setTimeout(()=>{
+    setCircleProgress('.circle:nth-child(1)', 95); // HTML
+    setCircleProgress('.circle:nth-child(2)', 90); // JS
+    setCircleProgress('.circle:nth-child(3)', 85); // Python
+  }, 450);
+});
+
+/* Fade-in on scroll */
+const fades = document.querySelectorAll('.fade');
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target); }
+  });
+},{threshold:0.18});
+fades.forEach(f=>obs.observe(f));
+
+/* Contact form—open mailto with filled content (no backend) */
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const fd = new FormData(form);
+  const name = fd.get('name')||'Anonymous';
+  const email = fd.get('email')||'';
+  const subject = encodeURIComponent(fd.get('subject')||`Contact from ${name}`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${fd.get('message')}`);
+  window.location.href = `mailto:kanimozhi.dev@gmail.com?subject=${subject}&body=${body}`;
+});
+
+/* Live time */
+(function updateTime(){
+  const el = document.getElementById('liveTime');
+  if(!el) return;
+  const now = new Date();
+  el.textContent = now.toLocaleString();
+  requestAnimationFrame(()=>setTimeout(updateTime,60000));
+})();
+
+/* Footer year */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Smooth nav links (anchors in sidebar and header) */
+document.querySelectorAll('.sidebar a, .nav a').forEach(a=>{
+  a.addEventListener('click', (ev)=>{
+    if(!a.hash) return;
+    ev.preventDefault();
+    const target = document.querySelector(a.hash);
+    if(target){
+      const offset = 20;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({top, behavior:'smooth'});
+    }
+  });
+});
+
+/* Small progressive image placeholder fallback if image fails */
+document.querySelectorAll('.avatar img').forEach(img=>{
+  img.onerror = () => img.src = 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kanimozhi — Portfolio</title>
+<meta name="description" content="Portfolio of Kanimozhi — Full Stack / AI enthusiast" />
+<style>
+  /* ========== Reset & Vars ========== */
+  :root{
+    --bg1:#071125;
+    --bg2:#081223;
+    --glass: rgba(255,255,255,0.06);
+    --glass-strong: rgba(255,255,255,0.09);
+    --accent: #6aa3ff;
+    --accent-2: #64d2ff;
+    --muted: #9fb0c8;
+    --text: #e8eefc;
+    --shadow: 0 10px 30px rgba(0,0,0,.45);
+    --glass-border: rgba(255,255,255,0.06);
+  }
+  :root[data-theme="light"]{
+    --bg1:#f6fbff;
+    --bg2:#eaf4ff;
+    --glass: rgba(12,20,30,0.04);
+    --glass-strong: rgba(12,20,30,0.06);
+    --accent: #215cff;
+    --accent-2: #00a3ff;
+    --muted: #526076;
+    --text: #071225;
+    --shadow: 0 8px 24px rgba(2,6,23,.06);
+    --glass-border: rgba(2,6,23,0.04);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;scroll-behavior:smooth;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--text);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .container{width:min(1100px,94%);margin:0 auto}
+  /* ========== Canvas particles behind everything ========== */
+  #particles {
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+  }
+
+  /* ========== Header / Nav ========== */
+  header{
+    position:sticky;top:0;z-index:30;backdrop-filter: blur(8px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+    border-bottom:1px solid var(--glass-border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;position:relative;z-index:5}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+  .brand .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#00152b;font-weight:900}
+  .nav-links{display:flex;gap:18px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px;border-radius:8px}
+  .nav-links a.active, .nav-links a:hover{color:var(--text);background:var(--glass-strong)}
+  .actions{display:flex;gap:12px;align-items:center}
+  .btn{background:transparent;border:1px solid var(--glass-border);padding:8px 12px;border-radius:10px;color:var(--text);cursor:pointer}
+  .btn.primary{border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#00152b;font-weight:800;box-shadow:var(--shadow)}
+  .toggle{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--glass);border:1px solid var(--glass-border);cursor:pointer}
+
+  /* ========== Hero ========== */
+  .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:64px 0;position:relative;z-index:5}
+  .kicker{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.18em}
+  h1{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:.3rem 0}
+  .lead{color:var(--muted);max-width:60ch;font-size:clamp(15px,2vw,18px)}
+  .cta{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+  .portrait.card{border-radius:18px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border);box-shadow:var(--shadow);display:grid;place-items:center}
+  .portrait img{width:88%;border-radius:12px;display:block;box-shadow:0 18px 40px rgba(0,0,0,0.45)}
+
+  /* ========== Sections & cards ========== */
+  section{padding:72px 0;position:relative;z-index:5}
+  h2{font-size:clamp(24px,3.5vw,34px);margin:0 0 12px}
+  .sub{color:var(--muted);margin-bottom:18px}
+
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+
+  /* ========== About layout ========== */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .info p{margin:8px 0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  .stat{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent);text-align:center}
+  .stat b{font-size:18px;display:block}
+
+  /* ========== Skills ========== */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .skill{margin:12px 0}
+  .label{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted)}
+  .bar{height:12px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+  .bar > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:inherit;transition:width 1.4s cubic-bezier(.2,.9,.3,1)}
+
+  /* ========== Projects grid & tilt ========== */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .project{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--glass-border);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));transition:transform .18s, box-shadow .18s}
+  .project:hover{transform:translateY(-6px) rotateX(2deg);box-shadow:0 18px 40px rgba(0,0,0,0.45)}
+  .project img{width:100%;height:160px;object-fit:cover;display:block}
+  .project .meta{padding:12px}
+
+  /* ========== Timeline ========== */
+  .timeline{position:relative;margin-top:4px}
+  .timeline::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),transparent)}
+  .titem{position:relative;padding-left:44px;margin:18px 0}
+  .titem::before{content:"";position:absolute;left:8px;top:4px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 0 3px rgba(100,210,255,0.12)}
+
+  /* ========== Contact form ========== */
+  form{display:grid;gap:12px}
+  input,textarea{padding:12px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:var(--text);outline:none}
+  input:focus,textarea:focus{box-shadow:0 0 0 5px rgba(100,163,255,0.06);border-color:var(--accent)}
+  .row{display:flex;gap:12px}
+  .row input{flex:1}
+  .social{display:flex;gap:10px;align-items:center}
+
+  /* ========== Footer & floaters ========== */
+  footer{padding:20px 0;color:var(--muted);border-top:1px solid var(--glass-border)}
+  .time{font-weight:700;color:var(--muted);font-size:14px}
+
+  /* ========== Utilities & responsive ========== */
+  @media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr 360px}}
+  @media(max-width:780px){.about,.skills,.grid{grid-template-columns:1fr}.nav-links{display:none}.menu-toggle{display:inline-block}.hero{grid-template-columns:1fr}.portrait{order:-1}}
+  @media(max-width:420px){h1{font-size:28px}}
+  /* small animation helpers */
+  .fade-up{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+  .in-view{opacity:1;transform:none}
+  <style>
+/* Fade-in effect for sections */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth hover for cards/projects */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Animated skill bars */
+.skills .bar span {
+  width: 0 !important;
+}
+.skills .bar span.animated {
+  transition: width 1.5s ease-in-out;
+}
+</style>
+
+<script>
+// Fade-in on scroll
+function fadeInOnScroll() {
+  const sections = document.querySelectorAll('section, .card');
+  sections.forEach(section => {
+    const top = section.getBoundingClientRect().top;
+    const windowHeight = window.innerHeight;
+    if (top < windowHeight - 100) {
+      section.classList.add('visible');
+    }
+  });
+}
+window.addEventListener('scroll', fadeInOnScroll);
+window.addEventListener('load', fadeInOnScroll);
+
+// Animate skills bars on scroll
+function animateSkills() {
+  const bars = document.querySelectorAll(".skills .bar span");
+  bars.forEach(bar => {
+    const top = bar.getBoundingClientRect().top;
+    if(top < window.innerHeight - 50) {
+      bar.classList.add('animated');
+      bar.style.width = bar.getAttribute('data-width');
+    }
+  });
+}
+window.addEventListener('scroll', animateSkills);
+window.addEventListener('load', animateSkills);
+
+// Smooth typewriter (optional update)
+let txts=["Full-stack Developer","AI Enthusiast","Tamil Melody Singer"],i=0,j=0,forward=true;
+let typewriter=document.getElementById("typewriter");
+function type(){
+  if(i<txts.length){
+    let current=txts[i];
+    if(forward){typewriter.innerHTML=current.substring(0,j+1);j++;if(j==current.length)forward=false;setTimeout(type,120);}
+    else{j--;typewriter.innerHTML=current.substring(0,j);if(j==0){forward=true;i=(i+1)%txts.length;}setTimeout(type,60);}
+  }
+}
+type();
+</script>
+
+</style>
+</head>
+<body data-theme="dark">
+<!-- Particle canvas -->
+<canvas id="particles"></canvas>
+
+<header class="container" role="banner">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">K</div>
+      <div>
+        <div style="font-size:14px">Kanimozhi</div>
+        <div style="font-size:11px;color:var(--muted)">Full-Stack • AI • Music</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about" data-target>About</a>
+      <a href="#skills" data-target>Skills</a>
+      <a href="#projects" data-target>Projects</a>
+      <a href="#timeline" data-target>Experience</a>
+      <a href="#contact" data-target>Contact</a>
+    </nav>
+
+    <div class="actions">
+      <div class="time" id="liveTime" aria-live="polite"></div>
+      <button class="toggle" id="themeToggle" aria-label="Toggle theme">🌗</button>
+      <a class="btn primary" href="[YOUR_RESUME_LINK]" target="_blank" rel="noopener">Download Résumé</a>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="fade-up" id="heroText">
+      <div class="kicker">Hello there, I'm</div>
+      <h1>Kanimozhi</h1>
+      <p class="lead">Full-stack learner exploring AI • I build fast, clean, and human-friendly apps for the web and mobile.</p>
+      <div id="typewriter" style="color:var(--muted);margin-top:8px"></div>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See Projects</a>
+        <a class="btn" href="#contact">Hire Me</a>
+      </div>
+    </div>
+
+    <aside class="portrait card fade-up" id="portraitCard" style="align-self:center">
+      <div style="width:100%;display:grid;place-items:center">
+        <!-- replace src with your image path or URL -->
+        <img src="[YOUR_PHOTO_URL]" alt="Profile photo" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop'">
+      </div>
+    </aside>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p class="sub">I turn ideas into functioning products. Currently learning modern web stacks and experimenting with AI/ML for practical tools.</p>
+    <div class="about">
+      <div class="info card fade-up">
+        <p><strong>Based in:</strong> Dharmapuri, India</p>
+        <p><strong>Email:</strong> <a href="mailto:kanimozhi.dev@gmail.com">kanimozhi.dev@gmail.com</a></p>
+        <p><strong>Interests:</strong> Web, Mobile, ML, Music, Performance</p>
+
+        <div class="stats">
+          <div class="stat"><b>5+</b><span style="color:var(--muted)"> Projects</span></div>
+          <div class="stat"><b>4</b><span style="color:var(--muted)"> Hackathons</span></div>
+          <div class="stat"><b>2</b><span style="color:var(--muted)"> Internships</span></div>
+        </div>
+      </div>
+
+      <div class="card fade-up">
+        <h3 style="margin-top:0">Highlights</h3>
+        <ul style="margin-left:1rem">
+          <li>Real-time air quality dashboard with predictive models.</li>
+          <li>2D gesture-based mobile game built in Flutter.</li>
+          <li>Performed at college cultural events as singer/dancer.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="sub">Toolbox & proficiency. Bars animate when visible.</p>
+    <div class="skills">
+      <div class="card fade-up">
+        <div class="skill"><div class="label"><span>HTML / CSS</span><span>95%</span></div><div class="bar"><span data-width="95%"></span></div></div>
+        <div class="skill"><div class="label"><span>JavaScript</span><span>90%</span></div><div class="bar"><span data-width="90%"></span></div></div>
+        <div class="skill"><div class="label"><span>React</span><span>75%</span></div><div class="bar"><span data-width="75%"></span></div></div>
+        <div class="skill"><div class="label"><span>Python / ML</span><span>70%</span></div><div class="bar"><span data-width="70%"></span></div></div>
+      </div>
+
+      <div class="card fade-up">
+        <div class="skill"><div class="label"><span>Node / Express</span><span>65%</span></div><div class="bar"><span data-width="65%"></span></div></div>
+        <div class="skill"><div class="label"><span>SQL</span><span>60%</span></div><div class="bar"><span data-width="60%"></span></div></div>
+        <div class="skill"><div class="label"><span>Git / GitHub</span><span>80%</span></div><div class="bar"><span data-width="80%"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="sub">A few things I built recently.</p>
+    <div class="grid">
+      <article class="project fade-up" data-tilt>
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="meta">
+          <div class="title">Air Quality Predictor</div>
+          <small class="sub muted">Python • Streamlit • Sklearn</small>
+          <p style="margin-top:8px">Realtime dashboard + forecasting model for city AQI.</p>
+        </div>
+      </article>
+
+      <article class="project fade-up" data-tilt>
+        <img src="https://images.unsplash.com/photo-1523437113738-bbd3cc89fb19?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="meta">
+          <div class="title">Serverless Chat System</div>
+          <small class="sub muted">Dart • Firebase • Realtime</small>
+          <p style="margin-top:8px">Chat system built on serverless functions and Firestore.</p>
+        </div>
+      </article>
+
+      <article class="project fade-up" data-tilt>
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="meta">
+          <div class="title">Portfolio Website</div>
+          <small class="sub muted">HTML • CSS • JS</small>
+          <p style="margin-top:8px">This responsive portfolio with animations and dark mode.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <h2>Education & Experience</h2>
+    <p class="sub">Where I've learned and contributed.</p>
+    <div class="timeline">
+      <div class="titem card fade-up">
+        <strong>B.Tech - Information Technology</strong>
+        <div class="muted">2022 – Present • Government college of Engineering, Erode</div>
+        <small>Relevant: DS, OS, DBMS, AI/ML basics.</small>
+      </div>
+      <div class="titem card fade-up">
+        <strong>Frontend Intern</strong>
+        <div class="muted">Jun 2024 – Aug 2024</div>
+        <small>Built responsive UI, performance improvements, tests.</small>
+      </div>
+      <div class="titem card fade-up">
+        <strong>FullStack – Web Projects</strong>
+        <div class="muted">2023 – Present</div>
+        <small>Landing pages, dashboards, and custom components.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="sub">Have an opportunity or want to collaborate? Send a message.</p>
+    <div class="card fade-up">
+      <!-- contact form opens user's email client with composed mail (no server) -->
+      <form id="contactForm">
+        <div class="row">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Your email" required />
+        </div>
+        <input type="text" name="subject" placeholder="Subject" />
+        <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+          <button type="submit" class="btn primary">Send Message</button>
+          <div class="social" aria-hidden="true">
+            <a href="https://github.com/kanimozhi" target="_blank" rel="noopener" class="btn">GitHub</a>
+            <a href="https://linkedin.com/in/kanimozhi" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>© <span id="year"></span> Kanimozhi. All rights reserved.</div>
+    <div><a href="#top" style="color:var(--muted);text-decoration:none">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+/* ========== Particle background (simple, lightweight) ========== */
+(() => {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles=[];
+  const cfg = {count: 60, maxR: 2.4, speed: 0.25, lineDist: 110};
+
+  function resize(){ w = canvas.width = innerWidth; h = canvas.height = innerHeight; }
+  function rand(min,max){ return Math.random()*(max-min)+min; }
+
+  function make(){
+    particles = [];
+    for(let i=0;i<cfg.count;i++){
+      particles.push({
+        x: rand(0,w),
+        y: rand(0,h),
+        r: rand(0.6,cfg.maxR),
+        vx: rand(-cfg.speed,cfg.speed),
+        vy: rand(-cfg.speed,cfg.speed),
+        hue: rand(180,220)
+      });
+    }
+  }
+
+  function step(){
+    ctx.clearRect(0,0,w,h);
+    // draw lines
+    for(let i=0;i<particles.length;i++){
+      const p = particles[i];
+      for(let j=i+1;j<particles.length;j++){
+        const q = particles[j];
+        const dx = p.x-q.x, dy = p.y-q.y;
+        const d = Math.sqrt(dx*dx+dy*dy);
+        if(d < cfg.lineDist){
+          ctx.strokeStyle = `rgba(100,210,255,${(1-d/cfg.lineDist)*0.12})`;
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+        }
+      }
+    }
+    // draw particles
+    particles.forEach(p=>{
+      p.x += p.vx; p.y += p.vy;
+      if(p.x < -10) p.x = w+10; if(p.x > w+10) p.x = -10;
+      if(p.y < -10) p.y = h+10; if(p.y > h+10) p.y = -10;
+      const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*6);
+      g.addColorStop(0, `rgba(100,210,255,0.16)`);
+      g.addColorStop(1, `rgba(100,210,255,0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    });
+    requestAnimationFrame(step);
+  }
+
+  addEventListener('resize', () => { resize(); make(); });
+  resize(); make(); step();
+})();
+
+/* ========== Theme toggle (persisted) ========== */
+(() => {
+  const root = document.documentElement;
+  // initial
+  const saved = localStorage.getItem('site-theme');
+  if(saved) document.body.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', () => {
+    const current = document.body.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
+    document.body.setAttribute('data-theme', next);
+    localStorage.setItem('site-theme', next);
+  });
+  // initialize attribute also on html root for css variables
+  const applySaved = () => {
+    const s = localStorage.getItem('site-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', s);
+    document.body.setAttribute('data-theme', s);
+  };
+  applySaved();
+})();
+
+/* ========== Typewriter effect ========== */
+(() => {
+  const text = 'Open to internships • Exploring AI & ML • Let\'s collaborate';
+  const el = document.getElementById('typewriter');
+  let i = 0, forward = true;
+  function tick(){
+    el.textContent = text.slice(0,i);
+    if(forward) i++; else i--;
+    if(i === text.length+8) forward=false;
+    if(i === 0) forward=true;
+    setTimeout(tick, forward ? 50 : 20);
+  }
+  tick();
+})();
+
+/* ========== Live date/time display ========== */
+(() => {
+  const t = document.getElementById('liveTime');
+  function update(){
+    const now = new Date();
+    const opt = {weekday:'short', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'};
+    t.textContent = now.toLocaleString(undefined,opt);
+  }
+  update(); setInterval(update,60000);
+})();
+
+/* ========== Scroll reveal for .fade-up elements ========== */
+(() => {
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); obs.unobserve(e.target); }
+    });
+  },{threshold:0.18});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+})();
+
+/* ========== Animate skill bars when in view ========== */
+(() => {
+  const sObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.bar > span').forEach(b=>{
+          b.style.width = b.datasetWidth || b.getAttribute('data-width') || b.getAttribute('dataWidth') || b.dataset.width || b.getAttribute('data-width') || b.getAttribute('aria-valuenow') || b.getAttribute('style').match(/width:\s*([^;]+)/)?.[1] || b.textContent.match(/(\d+)%/)?.[1] + '%';
+          // fallback parsing above tries many places; primary is data-width
+        });
+        sObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.25});
+  document.querySelectorAll('.skills .card').forEach(c=>sObs.observe(c));
+})();
+
+/* ========== Smooth nav highlight & offset scroll ========== */
+(() => {
+  const links = document.querySelectorAll('[data-target]');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll(){
+    const y = window.scrollY + innerHeight/3;
+    sections.forEach((sec,i)=>{
+      if(sec && sec.offsetTop <= y && sec.offsetTop + sec.offsetHeight > y){
+        links.forEach(l=>l.classList.remove('active'));
+        links[i].classList.add('active');
+      }
+    });
+  }
+  addEventListener('scroll', onScroll);
+  onScroll();
+
+  // offset anchor scrolling for sticky header
+  links.forEach(a=>{
+    a.addEventListener('click', (ev)=>{
+      ev.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if(!el) return;
+      const offset = 84; // header height
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({top, behavior:'smooth'});
+    });
+  });
+})();
+
+/* ========== Project card tilt interaction ========== */
+(() => {
+  function tilt(el, e){
+    const r = el.getBoundingClientRect();
+    const mx = (e.clientX - r.left) / r.width;
+    const my = (e.clientY - r.top) / r.height;
+    const rx = (my - 0.5) * 8; // rotateX
+    const ry = (mx - 0.5) * -12; // rotateY
+    el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+  }
+  document.querySelectorAll('[data-tilt]').forEach(card=>{
+    card.addEventListener('mousemove', e => tilt(card,e));
+    card.addEventListener('mouseleave', ()=> card.style.transform = '');
+  });
+})();
+
+/* ========== Contact form: open mailto with data (no server) ========== */
+(() => {
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const fd = new FormData(form);
+    const name = fd.get('name') || 'Anonymous';
+    const from = fd.get('email') || '';
+    const subject = encodeURIComponent(fd.get('subject') || `Contact from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${from}\n\nMessage:\n${fd.get('message')}`);
+    // opens user's email client with prefilled subject and body
+    location.href = `mailto:kanimozhi.dev@gmail.com?subject=${subject}&body=${body}`;
+  });
+})();
+
+/* ========== Year in footer ========== */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
